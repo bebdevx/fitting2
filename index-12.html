@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مدرن اتصال - تامین‌کننده تخصصی اتصالات لوله فولادی">
+    <title>مدرن اتصال | صفحه اصلی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ============================================================
+           بخش ۱: متغیرهای CSS (پالت‌ها)
+           ============================================================ */
+
+        /* ---------- پالت‌های تاریک (Dark) ---------- */
+
+        /* ۱. Dark Default (پیش‌فرض) */
+        .theme-dark.palette-default {
+            --bg-body: #0d1117;
+            --bg-card: #161b22;
+            --bg-header: #0f2440;
+            --bg-footer: #0a1628;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-light: #f0f6fc;
+            --text-muted: #484f58;
+            --table-header-bg: #21262d;
+            --table-header-text: #e6edf3;
+            --table-border: #30363d;
+            --table-row-hover: #1c2128;
+            --table-stripe: #161b22;
+            --shadow-color: rgba(0,0,0,0.5);
+            --accent-color: #d35400;
+            --accent-hover: #e67e22;
+            --input-bg: #1c2128;
+            --scrollbar-bg: #30363d;
+        }
+
+        /* ۲. Black & White (سیاه و سفید) */
+        .theme-dark.palette-bw {
+            --bg-body: #000000;
+            --bg-card: #1a1a1a;
+            --bg-header: #0a0a0a;
+            --bg-footer: #050505;
+            --text-primary: #f0f0f0;
+            --text-secondary: #aaaaaa;
+            --text-light: #ffffff;
+            --text-muted: #666666;
+            --table-header-bg: #222222;
+            --table-header-text: #ffffff;
+            --table-border: #333333;
+            --table-row-hover: #222222;
+            --table-stripe: #111111;
+            --shadow-color: rgba(0,0,0,0.8);
+            --accent-color: #ffffff;
+            --accent-hover: #cccccc;
+            --input-bg: #222222;
+            --scrollbar-bg: #333333;
+        }
+
+        /* ۳. Deep Ocean (آبی عمیق) */
+        .theme-dark.palette-ocean {
+            --bg-body: #0a0e1a;
+            --bg-card: #0d1b2a;
+            --bg-header: #0a1628;
+            --bg-footer: #050d1a;
+            --text-primary: #d4e4f7;
+            --text-secondary: #8ab0d4;
+            --text-light: #f0f8ff;
+            --text-muted: #4a6a8a;
+            --table-header-bg: #122a4a;
+            --table-header-text: #d4e4f7;
+            --table-border: #1a3a5a;
+            --table-row-hover: #0d1a2a;
+            --table-stripe: #0a1420;
+            --shadow-color: rgba(0,10,30,0.7);
+            --accent-color: #4a9eff;
+            --accent-hover: #6ab0ff;
+            --input-bg: #122a4a;
+            --scrollbar-bg: #1a3a5a;
+        }
+
+        /* ۴. Charcoal (زغالی گرم) */
+        .theme-dark.palette-charcoal {
+            --bg-body: #1a1a1a;
+            --bg-card: #2d2d2d;
+            --bg-header: #1f1f1f;
+            --bg-footer: #141414;
+            --text-primary: #f0ece6;
+            --text-secondary: #b8b0a8;
+            --text-light: #ffffff;
+            --text-muted: #6a6a6a;
+            --table-header-bg: #333333;
+            --table-header-text: #f0ece6;
+            --table-border: #444444;
+            --table-row-hover: #383838;
+            --table-stripe: #222222;
+            --shadow-color: rgba(0,0,0,0.6);
+            --accent-color: #ff6b35;
+            --accent-hover: #ff8a5c;
+            --input-bg: #333333;
+            --scrollbar-bg: #444444;
+        }
+
+        /* ۵. Midnight Purple (بنفش نیمه‌شب) */
+        .theme-dark.palette-purple {
+            --bg-body: #0f0f1a;
+            --bg-card: #1a0f2e;
+            --bg-header: #120828;
+            --bg-footer: #0a0618;
+            --text-primary: #e8dff5;
+            --text-secondary: #b8a8d4;
+            --text-light: #f5f0ff;
+            --text-muted: #6a5a8a;
+            --table-header-bg: #2a1a4a;
+            --table-header-text: #e8dff5;
+            --table-border: #3a2a5a;
+            --table-row-hover: #1a0a2a;
+            --table-stripe: #12081a;
+            --shadow-color: rgba(20,0,40,0.7);
+            --accent-color: #b388ff;
+            --accent-hover: #c9a0ff;
+            --input-bg: #2a1a4a;
+            --scrollbar-bg: #3a2a5a;
+        }
+
+        /* ۶. Slate Gray (طوسی تخته‌سنگی) */
+        .theme-dark.palette-slate {
+            --bg-body: #1a1a2e;
+            --bg-card: #2a2a3e;
+            --bg-header: #141428;
+            --bg-footer: #0e0e1e;
+            --text-primary: #e8e8f0;
+            --text-secondary: #a8a8c0;
+            --text-light: #f5f5ff;
+            --text-muted: #6a6a8a;
+            --table-header-bg: #3a3a5a;
+            --table-header-text: #e8e8f0;
+            --table-border: #4a4a6a;
+            --table-row-hover: #2a2a4a;
+            --table-stripe: #20203a;
+            --shadow-color: rgba(0,0,20,0.6);
+            --accent-color: #64b5f6;
+            --accent-hover: #82c4f8;
+            --input-bg: #3a3a5a;
+            --scrollbar-bg: #4a4a6a;
+        }
+
+        /* ۷. Obsidian (ابسیدین) */
+        .theme-dark.palette-obsidian {
+            --bg-body: #0d0d0d;
+            --bg-card: #1a1a1a;
+            --bg-header: #0f0f0f;
+            --bg-footer: #080808;
+            --text-primary: #e8e8e8;
+            --text-secondary: #a0a0a0;
+            --text-light: #f5f5f5;
+            --text-muted: #555555;
+            --table-header-bg: #2a2a2a;
+            --table-header-text: #e8e8e8;
+            --table-border: #3a3a3a;
+            --table-row-hover: #252525;
+            --table-stripe: #151515;
+            --shadow-color: rgba(0,0,0,0.9);
+            --accent-color: #ff6f00;
+            --accent-hover: #ff9100;
+            --input-bg: #2a2a2a;
+            --scrollbar-bg: #3a3a3a;
+        }
+
+        /* ۸. Night Sky (آسمان شب) */
+        .theme-dark.palette-night {
+            --bg-body: #0b1021;
+            --bg-card: #141c33;
+            --bg-header: #0a1228;
+            --bg-footer: #060e1a;
+            --text-primary: #dce6f5;
+            --text-secondary: #8aa0c8;
+            --text-light: #f0f5ff;
+            --text-muted: #4a5a7a;
+            --table-header-bg: #1a2a4a;
+            --table-header-text: #dce6f5;
+            --table-border: #2a3a5a;
+            --table-row-hover: #0e1a2e;
+            --table-stripe: #0a1422;
+            --shadow-color: rgba(0,10,30,0.8);
+            --accent-color: #60a5fa;
+            --accent-hover: #7ab8fc;
+            --input-bg: #1a2a4a;
+            --scrollbar-bg: #2a3a5a;
+        }
+
+        /* ۹. Graphite (گرافیت) */
+        .theme-dark.palette-graphite {
+            --bg-body: #1c1c1c;
+            --bg-card: #2c2c2c;
+            --bg-header: #161616;
+            --bg-footer: #101010;
+            --text-primary: #e8e8e8;
+            --text-secondary: #b0b0b0;
+            --text-light: #f5f5f5;
+            --text-muted: #6a6a6a;
+            --table-header-bg: #3a3a3a;
+            --table-header-text: #e8e8e8;
+            --table-border: #4a4a4a;
+            --table-row-hover: #333333;
+            --table-stripe: #222222;
+            --shadow-color: rgba(0,0,0,0.6);
+            --accent-color: #e0e0e0;
+            --accent-hover: #f0f0f0;
+            --input-bg: #3a3a3a;
+            --scrollbar-bg: #4a4a4a;
+        }
+
+        /* ۱۰. Void (خلأ) */
+        .theme-dark.palette-void {
+            --bg-body: #0a0a0a;
+            --bg-card: #151515;
+            --bg-header: #080808;
+            --bg-footer: #050505;
+            --text-primary: #d0d0d0;
+            --text-secondary: #888888;
+            --text-light: #e8e8e8;
+            --text-muted: #4a4a4a;
+            --table-header-bg: #202020;
+            --table-header-text: #d0d0d0;
+            --table-border: #2a2a2a;
+            --table-row-hover: #1a1a1a;
+            --table-stripe: #0f0f0f;
+            --shadow-color: rgba(0,0,0,0.9);
+            --accent-color: #888888;
+            --accent-hover: #aaaaaa;
+            --input-bg: #202020;
+            --scrollbar-bg: #2a2a2a;
+        }
+
+
+        /* ---------- پالت‌های روشن (Light) ---------- */
+
+        /* ۱. Light Default (پیش‌فرض) */
+        .theme-light.palette-default {
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-header: #ffffff;
+            --bg-footer: #0f2440;
+            --text-primary: #1f2937;
+            --text-secondary: #4b5563;
+            --text-light: #f9fafb;
+            --text-muted: #9ca3af;
+            --table-header-bg: #1f2937;
+            --table-header-text: #f9fafb;
+            --table-border: #e5e7eb;
+            --table-row-hover: #f3f4f6;
+            --table-stripe: #f9fafb;
+            --shadow-color: rgba(0,0,0,0.1);
+            --accent-color: #d35400;
+            --accent-hover: #e67e22;
+            --input-bg: #f3f4f6;
+            --scrollbar-bg: #d1d5db;
+        }
+
+        /* ۲. White & Black (سفید و مشکی) */
+        .theme-light.palette-bw {
+            --bg-body: #ffffff;
+            --bg-card: #f5f5f5;
+            --bg-header: #ffffff;
+            --bg-footer: #1a1a1a;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --text-light: #ffffff;
+            --text-muted: #aaaaaa;
+            --table-header-bg: #1a1a1a;
+            --table-header-text: #ffffff;
+            --table-border: #cccccc;
+            --table-row-hover: #f0f0f0;
+            --table-stripe: #fafafa;
+            --shadow-color: rgba(0,0,0,0.08);
+            --accent-color: #000000;
+            --accent-hover: #333333;
+            --input-bg: #f0f0f0;
+            --scrollbar-bg: #cccccc;
+        }
+
+        /* ۳. Warm Cream (کرم گرم) */
+        .theme-light.palette-cream {
+            --bg-body: #fef9f0;
+            --bg-card: #ffffff;
+            --bg-header: #fcf6ec;
+            --bg-footer: #2d1f14;
+            --text-primary: #3d2a1a;
+            --text-secondary: #6a5540;
+            --text-light: #fcf6ec;
+            --text-muted: #b8a898;
+            --table-header-bg: #3d2a1a;
+            --table-header-text: #fcf6ec;
+            --table-border: #e8ddd0;
+            --table-row-hover: #faf0e6;
+            --table-stripe: #fdf7f0;
+            --shadow-color: rgba(60,40,20,0.1);
+            --accent-color: #e67e22;
+            --accent-hover: #f0a050;
+            --input-bg: #f5ede4;
+            --scrollbar-bg: #d5c8b8;
+        }
+
+        /* ۴. Cool Gray (طوسی سرد) */
+        .theme-light.palette-coolgray {
+            --bg-body: #f0f4f8;
+            --bg-card: #ffffff;
+            --bg-header: #e8edf2;
+            --bg-footer: #1a2a3a;
+            --text-primary: #1a2a3a;
+            --text-secondary: #4a5a6a;
+            --text-light: #f8fafc;
+            --text-muted: #8a9aa8;
+            --table-header-bg: #2a3a4a;
+            --table-header-text: #f8fafc;
+            --table-border: #d5dce4;
+            --table-row-hover: #eef2f6;
+            --table-stripe: #f5f8fa;
+            --shadow-color: rgba(20,40,60,0.08);
+            --accent-color: #4a90d9;
+            --accent-hover: #6aa8e8;
+            --input-bg: #eef2f6;
+            --scrollbar-bg: #c8d0d8;
+        }
+
+        /* ۵. Soft Blue (آبی ملایم) */
+        .theme-light.palette-softblue {
+            --bg-body: #e8edf5;
+            --bg-card: #ffffff;
+            --bg-header: #dce4ef;
+            --bg-footer: #1a2a4a;
+            --text-primary: #1a2a4a;
+            --text-secondary: #4a5a7a;
+            --text-light: #f0f5fc;
+            --text-muted: #8a9ab0;
+            --table-header-bg: #2a3a5a;
+            --table-header-text: #f0f5fc;
+            --table-border: #c8d4e4;
+            --table-row-hover: #e8eef6;
+            --table-stripe: #f0f4fa;
+            --shadow-color: rgba(20,40,80,0.08);
+            --accent-color: #2b6cb0;
+            --accent-hover: #4a8ad0;
+            --input-bg: #e8eef6;
+            --scrollbar-bg: #c0ccdc;
+        }
+
+        /* ۶. Minimal White (سفید مینیمال) */
+        .theme-light.palette-minimal {
+            --bg-body: #fafafa;
+            --bg-card: #ffffff;
+            --bg-header: #f5f5f5;
+            --bg-footer: #2a2a2a;
+            --text-primary: #2a2a2a;
+            --text-secondary: #5a5a5a;
+            --text-light: #ffffff;
+            --text-muted: #aaaaaa;
+            --table-header-bg: #2a2a2a;
+            --table-header-text: #ffffff;
+            --table-border: #e0e0e0;
+            --table-row-hover: #f0f0f0;
+            --table-stripe: #f8f8f8;
+            --shadow-color: rgba(0,0,0,0.06);
+            --accent-color: #555555;
+            --accent-hover: #777777;
+            --input-bg: #f0f0f0;
+            --scrollbar-bg: #d0d0d0;
+        }
+
+        /* ۷. Warm Sand (شن گرم) */
+        .theme-light.palette-sand {
+            --bg-body: #f5f0e8;
+            --bg-card: #ffffff;
+            --bg-header: #eee8de;
+            --bg-footer: #2d2018;
+            --text-primary: #2d2018;
+            --text-secondary: #5a4a3a;
+            --text-light: #f5f0e8;
+            --text-muted: #b8a898;
+            --table-header-bg: #3d3028;
+            --table-header-text: #f5f0e8;
+            --table-border: #e0d5c8;
+            --table-row-hover: #f5eee6;
+            --table-stripe: #faf5ee;
+            --shadow-color: rgba(40,30,20,0.1);
+            --accent-color: #c67b30;
+            --accent-hover: #d8954a;
+            --input-bg: #f0e8de;
+            --scrollbar-bg: #d0c4b8;
+        }
+
+        /* ۸. Cloud (ابری) */
+        .theme-light.palette-cloud {
+            --bg-body: #f2f5f9;
+            --bg-card: #ffffff;
+            --bg-header: #e8ecf2;
+            --bg-footer: #1a2a3a;
+            --text-primary: #1a2a3a;
+            --text-secondary: #4a5a6a;
+            --text-light: #f8fafc;
+            --text-muted: #8a9aaa;
+            --table-header-bg: #2a3a4a;
+            --table-header-text: #f8fafc;
+            --table-border: #d0d8e4;
+            --table-row-hover: #eef2f8;
+            --table-stripe: #f5f8fc;
+            --shadow-color: rgba(20,40,70,0.08);
+            --accent-color: #4a7c9e;
+            --accent-hover: #6a9ab8;
+            --input-bg: #eef2f8;
+            --scrollbar-bg: #c8d0dc;
+        }
+
+        /* ۹. Paper (کاغذی) */
+        .theme-light.palette-paper {
+            --bg-body: #f8f6f2;
+            --bg-card: #ffffff;
+            --bg-header: #f0ece6;
+            --bg-footer: #2a2218;
+            --text-primary: #2a2218;
+            --text-secondary: #5a4a3a;
+            --text-light: #f8f6f2;
+            --text-muted: #b0a898;
+            --table-header-bg: #3a3228;
+            --table-header-text: #f8f6f2;
+            --table-border: #e0d8cc;
+            --table-row-hover: #f5f0ea;
+            --table-stripe: #faf8f4;
+            --shadow-color: rgba(30,25,20,0.08);
+            --accent-color: #8b6914;
+            --accent-hover: #a8842a;
+            --input-bg: #f0ece6;
+            --scrollbar-bg: #d0c8bc;
+        }
+
+        /* ۱۰. Frost (یخ‌زده) */
+        .theme-light.palette-frost {
+            --bg-body: #f0f5f5;
+            --bg-card: #ffffff;
+            --bg-header: #e4ecec;
+            --bg-footer: #1a2a2a;
+            --text-primary: #1a2a2a;
+            --text-secondary: #4a5a5a;
+            --text-light: #f5fafa;
+            --text-muted: #8a9a9a;
+            --table-header-bg: #2a3a3a;
+            --table-header-text: #f5fafa;
+            --table-border: #c8d4d4;
+            --table-row-hover: #eaf0f0;
+            --table-stripe: #f2f6f6;
+            --shadow-color: rgba(20,40,40,0.08);
+            --accent-color: #2e7d6e;
+            --accent-hover: #4a9a88;
+            --input-bg: #eaf0f0;
+            --scrollbar-bg: #c8d0d0;
+        }
+
+
+        /* ============================================================
+           بخش ۲: متغیرهای عمومی و ریست
+           ============================================================ */
+        :root {
+            --primary-color: #1a3a5c;
+            --primary-dark: #0f2440;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-size-base: 14px;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        /* اسکرول بار */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-body);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-bg);
+            border-radius: 4px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: var(--font-family);
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: inherit;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ============================================================
+           بخش ۳: استایل هدر
+           ============================================================ */
+        .header {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-header);
+            padding: 0 2rem;
+            height: 72px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.4s, box-shadow 0.4s;
+            direction: ltr;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            order: 1;
+        }
+
+        .header-center {
+            flex: 1;
+            text-align: center;
+            order: 2;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            order: 3;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+        }
+
+        .logo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 12px rgba(211, 84, 0, 0.3);
+        }
+
+        .site-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 2px;
+            transition: color 0.4s;
+        }
+
+        /* ============================================================
+           بخش ۴: استایل دکمه‌ها
+           ============================================================ */
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-md);
+            background: rgba(255,255,255,0.06);
+            color: var(--text-secondary);
+            border: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            gap: 0.4rem;
+            min-width: 50px;
+            position: relative;
+        }
+
+        .btn-icon:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(211, 84, 0, 0.25);
+        }
+
+        .btn-icon .icon {
+            font-size: 1rem;
+        }
+
+        .btn-icon.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .btn-icon.disabled:hover {
+            background: rgba(255,255,255,0.06);
+            color: var(--text-secondary);
+            border-color: rgba(255,255,255,0.08);
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* دکمه پالت */
+        .btn-palette {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-md);
+            background: rgba(255,255,255,0.06);
+            color: var(--text-secondary);
+            border: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            gap: 0.4rem;
+            min-width: 50px;
+        }
+
+        .btn-palette:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(211, 84, 0, 0.25);
+        }
+
+        .btn-palette .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 2px solid rgba(255,255,255,0.2);
+            flex-shrink: 0;
+        }
+
+        /* ============================================================
+           بخش ۵: مودال پالت‌ها
+           ============================================================ */
+        .palette-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+            animation: fadeInModal 0.3s ease;
+        }
+
+        .palette-modal-overlay.open {
+            display: flex;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .palette-modal {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            max-width: 700px;
+            width: 95%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid var(--table-border);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .palette-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .palette-modal-header h3 {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .palette-modal-close {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s;
+            background: none;
+            border: none;
+        }
+
+        .palette-modal-close:hover {
+            color: var(--accent-color);
+        }
+
+        .palette-section-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin: 1.2rem 0 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .palette-section-title .badge-dark {
+            background: #2d2d2d;
+            color: #e0e0e0;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.65rem;
+        }
+
+        .palette-section-title .badge-light {
+            background: #e0e0e0;
+            color: #2d2d2d;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.65rem;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 0.6rem;
+        }
+
+        .palette-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.6rem 0.4rem;
+            border-radius: var(--radius-md);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--bg-body);
+            gap: 0.3rem;
+        }
+
+        .palette-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border-color: var(--accent-color);
+        }
+
+        .palette-item.active {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--accent-color);
+        }
+
+        .palette-item .palette-colors {
+            display: flex;
+            gap: 3px;
+            justify-content: center;
+        }
+
+        .palette-item .palette-colors span {
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .palette-item .palette-name {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.2;
+            margin-top: 0.2rem;
+        }
+
+        .palette-item .palette-check {
+            font-size: 0.7rem;
+            color: var(--accent-color);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .palette-item.active .palette-check {
+            opacity: 1;
+        }
+
+        /* ============================================================
+           بخش ۶: استایل منوها
+           ============================================================ */
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item > button {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-item > button:hover {
+            background: rgba(255,255,255,0.08);
+            color: var(--text-light);
+        }
+
+        .nav-item > button .arrow {
+            font-size: 0.6rem;
+            transition: transform 0.3s;
+        }
+
+        .nav-item > button:hover .arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            min-width: 210px;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            box-shadow: 0 8px 32px var(--shadow-color);
+            padding: 0.6rem 0;
+            list-style: none;
+            border: 1px solid var(--table-border);
+            z-index: 999;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 0.5rem 1.2rem;
+            color: var(--text-primary);
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-menu li a:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* ============================================================
+           بخش ۷: استایل همبرگر
+           ============================================================ */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 0.5rem;
+            cursor: pointer;
+            order: 4;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--text-secondary);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============================================================
+           بخش ۸: استایل دکمه‌های دسته‌بندی
+           ============================================================ */
+        .category-buttons-section {
+            margin-bottom: 2rem;
+        }
+
+        .category-buttons-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category-buttons-title .line {
+            flex: 1;
+            height: 1px;
+            background: var(--table-border);
+        }
+
+        .category-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 0.6rem;
+        }
+
+        .category-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.8rem;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--table-border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .category-btn i {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .category-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+
+        .category-btn:hover i {
+            color: var(--accent-color);
+        }
+
+        .category-btn.active {
+            border-color: var(--accent-color);
+            background: var(--accent-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(211, 84, 0, 0.25);
+        }
+
+        .category-btn.active i {
+            color: white;
+        }
+
+        /* ============================================================
+           بخش ۹: استایل جدول
+           ============================================================ */
+        .main-content {
+            padding: 2rem 1rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            border-right: 4px solid var(--accent-color);
+            padding-right: 1rem;
+            transition: color 0.4s, border-color 0.4s;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .table-wrapper {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--table-border);
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow-color);
+            transition: all 0.4s;
+        }
+
+        .active-section-wrapper {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .active-section-header {
+            background: var(--table-header-bg);
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--accent-color);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            transition: border-color 0.4s;
+        }
+
+        .active-section-header .category-title {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .active-section-header .category-title .badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: var(--accent-color);
+            transition: background 0.4s;
+        }
+
+        .active-section-header .type-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .type-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            background: rgba(255,255,255,0.08);
+            color: var(--text-secondary);
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .type-chip:hover {
+            background: rgba(255,255,255,0.15);
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .type-chip.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            box-shadow: 0 4px 15px rgba(211, 84, 0, 0.3);
+            transition: background 0.4s, border-color 0.4s;
+        }
+
+        .type-chip .check {
+            font-size: 0.6rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .type-chip.active .check {
+            opacity: 1;
+        }
+
+        .active-data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .active-data-table thead th {
+            padding: 0.7rem 0.6rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--table-border);
+            white-space: nowrap;
+            background: var(--bg-body);
+            transition: background 0.4s, color 0.4s, border-color 0.4s;
+        }
+
+        .active-data-table td {
+            padding: 0.6rem 0.6rem;
+            border-bottom: 1px solid var(--table-border);
+            vertical-align: middle;
+            text-align: center;
+            transition: background 0.2s, border-color 0.4s, color 0.4s;
+        }
+
+        .active-data-table tbody tr:hover {
+            background: var(--table-row-hover);
+        }
+
+        .active-data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .price-cell {
+            font-weight: 600;
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            transition: color 0.4s;
+        }
+
+        .data-cell {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            transition: color 0.4s;
+        }
+
+        .empty-cell {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .empty-data {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-style: italic;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* ============================================================
+           بخش ۱۰: استایل فوتر
+           ============================================================ */
+        .footer {
+            background: var(--bg-footer);
+            color: var(--text-light);
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+            transition: background 0.4s, color 0.4s;
+            direction: rtl;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            text-align: right;
+        }
+
+        .footer-column h4 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 0.5px;
+            transition: color 0.4s;
+        }
+
+        .footer-column p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+            line-height: 1.9;
+            text-align: right;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            text-align: right;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-light);
+            opacity: 0.6;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-column ul li a:hover {
+            opacity: 1;
+            color: var(--accent-color);
+            padding-right: 0.3rem;
+        }
+
+        .footer-column .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.7;
+            font-size: 0.9rem;
+            justify-content: flex-start;
+        }
+
+        .footer-column .contact-item .icon {
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(211, 84, 0, 0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            opacity: 0.5;
+            font-size: 0.85rem;
+            max-width: 1300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ============================================================
+           بخش ۱۱: استایل ریسپانسیو
+           ============================================================ */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1rem;
+                height: 64px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .header-right {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--bg-header);
+                padding: 1.2rem;
+                box-shadow: 0 8px 32px var(--shadow-color);
+                gap: 0.5rem;
+                border-top: 1px solid var(--table-border);
+                order: 5;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+
+            .header-right.active {
+                display: flex;
+                animation: fadeIn 0.25s ease;
+            }
+
+            .nav-list {
+                flex-direction: column;
+                width: 100%;
+                gap: 0.2rem;
+            }
+
+            .nav-item {
+                width: 100%;
+            }
+
+            .nav-item > button {
+                width: 100%;
+                justify-content: center;
+                padding: 0.6rem;
+            }
+
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: none;
+                background: transparent;
+                max-height: none;
+                padding: 0;
+                margin-right: 1rem;
+            }
+
+            .dropdown-menu li a {
+                padding: 0.4rem 1.2rem;
+                font-size: 0.85rem;
+            }
+
+            .header-left {
+                gap: 0.5rem;
+                order: 1;
+            }
+
+            .header-center {
+                order: 2;
+                flex: 0 1 auto;
+            }
+
+            .btn-icon, .btn-palette {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.75rem;
+                min-width: 40px;
+            }
+
+            .site-title {
+                font-size: 1.1rem;
+            }
+
+            .logo-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .category-buttons-grid {
+                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+                gap: 0.4rem;
+            }
+
+            .category-btn {
+                font-size: 0.65rem;
+                padding: 0.35rem 0.5rem;
+            }
+            .category-btn i {
+                font-size: 0.75rem;
+            }
+
+            .active-data-table {
+                font-size: 0.7rem;
+                min-width: 600px;
+            }
+
+            .active-data-table thead th,
+            .active-data-table td {
+                padding: 0.4rem 0.3rem;
+            }
+
+            .type-chip {
+                font-size: 0.6rem;
+                padding: 0.2rem 0.7rem;
+            }
+
+            .active-section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 0.6rem 1rem;
+            }
+            .active-section-header .type-chips {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .palette-grid {
+                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            }
+
+            .palette-modal {
+                padding: 1.2rem;
+                max-width: 95%;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .footer-column {
+                text-align: right;
+            }
+            .footer-column .contact-item {
+                justify-content: flex-start;
+            }
+            .social-links {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-left .btn-icon,
+            .header-left .btn-palette {
+                padding: 0.2rem 0.4rem;
+                font-size: 0.65rem;
+                min-width: 34px;
+            }
+            .btn-palette .dot {
+                width: 10px;
+                height: 10px;
+            }
+
+            .category-buttons-grid {
+                grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+                gap: 0.3rem;
+            }
+            .category-btn {
+                font-size: 0.55rem;
+                padding: 0.25rem 0.4rem;
+            }
+            .category-btn i {
+                font-size: 0.65rem;
+            }
+
+            .active-data-table {
+                font-size: 0.6rem;
+                min-width: 450px;
+            }
+            .active-data-table thead th,
+            .active-data-table td {
+                padding: 0.3rem 0.2rem;
+            }
+
+            .type-chip {
+                font-size: 0.5rem;
+                padding: 0.15rem 0.5rem;
+            }
+
+            .section-title {
+                font-size: 1.1rem;
+            }
+
+            .footer {
+                padding: 2rem 1rem 1rem;
+            }
+            .container {
+                padding: 0 0.8rem;
+            }
+            .main-content {
+                padding: 1.5rem 0.5rem;
+            }
+
+            .palette-grid {
+                grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+                gap: 0.4rem;
+            }
+            .palette-item .palette-colors span {
+                width: 16px;
+                height: 16px;
+            }
+            .palette-item .palette-name {
+                font-size: 0.5rem;
+            }
+            .palette-modal {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    هدر
+    ============================================================ -->
+    <header class="header">
+        <div class="header-left">
+            <button class="btn-icon" onclick="toggleTheme()" title="تغییر تم" aria-label="تغییر تم">
+                <span class="icon" id="theme-icon">☀️</span>
+            </button>
+            <button class="btn-palette" onclick="openPaletteModal()" title="انتخاب رنگ‌بندی" aria-label="انتخاب رنگ‌بندی">
+                <span class="dot" id="palette-dot" style="background: var(--accent-color);"></span>
+                <span>رنگ‌بندی</span>
+            </button>
+            <button class="btn-icon disabled" onclick="toggleLanguage()" title="تغییر زبان (غیرفعال)" aria-label="تغییر زبان">
+                <span id="lang-btn">English</span>
+            </button>
+        </div>
+
+        <div class="header-center">
+            <a href="javascript:void(0)" class="logo">
+                <span class="logo-icon">م</span>
+                <span class="site-title" id="site-title">مدرن اتصال</span>
+            </a>
+        </div>
+
+        <div class="header-right" id="main-nav">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <button onclick="toggleDropdown('products-dropdown')">
+                        محصولات <span class="arrow">▼</span>
+                    </button>
+                    <ul class="dropdown-menu" id="products-dropdown">
+                        <li><a href="javascript:void(0)" onclick="selectCategory('زانو')">زانو</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('سه‌راهی')">سه‌راهی</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('فلنج')">فلنج</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('بوشن')">بوشن</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('کوپلینگ')">کوپلینگ</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('مهره‌ماسوره')">مهره ماسوره</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('تبدیل')">تبدیل</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('درپوش')">درپوش</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('اتصالات‌جوشی')">اتصالات جوشی</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('اتصالات‌رزوه‌ای')">اتصالات رزوه‌ای</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('مغزی')">مغزی</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('دنده‌پیچ')">دنده‌پیچ</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('واشر')">واشر</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('خاردار')">خاردار</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectCategory('چهارراهی')">چهارراهی</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <button onclick="toggleDropdown('about-dropdown')">
+                        درباره ما <span class="arrow">▼</span>
+                    </button>
+                    <ul class="dropdown-menu" id="about-dropdown">
+                        <li><a href="javascript:void(0)">درباره شرکت</a></li>
+                        <li><a href="javascript:void(0)">گواهینامه‌ها</a></li>
+                        <li><a href="javascript:void(0)">تیم ما</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <button onclick="toggleDropdown('contact-dropdown')">
+                        تماس با ما <span class="arrow">▼</span>
+                    </button>
+                    <ul class="dropdown-menu" id="contact-dropdown">
+                        <li><a href="javascript:void(0)">فرم تماس</a></li>
+                        <li><a href="javascript:void(0)">اطلاعات تماس</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <button onclick="toggleDropdown('blog-dropdown')">
+                        بلاگ <span class="arrow">▼</span>
+                    </button>
+                    <ul class="dropdown-menu" id="blog-dropdown">
+                        <li><a href="javascript:void(0)">مقالات</a></li>
+                        <li><a href="javascript:void(0)">اخبار</a></li>
+                        <li><a href="javascript:void(0)">دانلودها</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    مودال انتخاب پالت
+    ============================================================ -->
+    <div class="palette-modal-overlay" id="palette-modal-overlay" onclick="closePaletteModal(event)">
+        <div class="palette-modal" onclick="event.stopPropagation()">
+            <div class="palette-modal-header">
+                <h3>🎨 انتخاب رنگ‌بندی</h3>
+                <button class="palette-modal-close" onclick="closePaletteModal()">&times;</button>
+            </div>
+
+            <!-- پالت‌های تاریک -->
+            <div class="palette-section-title">
+                <span>🌙 تم تاریک</span>
+                <span class="badge-dark">۱۰ پالت</span>
+            </div>
+            <div class="palette-grid" id="dark-palette-grid">
+                <!-- توسط جاوااسکریپت پر می‌شود -->
+            </div>
+
+            <!-- پالت‌های روشن -->
+            <div class="palette-section-title">
+                <span>☀️ تم روشن</span>
+                <span class="badge-light">۱۰ پالت</span>
+            </div>
+            <div class="palette-grid" id="light-palette-grid">
+                <!-- توسط جاوااسکریپت پر می‌شود -->
+            </div>
+
+            <div style="margin-top: 1rem; text-align: center; font-size: 0.7rem; color: var(--text-muted);">
+                انتخاب شما به‌طور خودکار ذخیره می‌شود
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    بدنه اصلی
+    ============================================================ -->
+    <main class="main-content" id="main-content">
+        <div class="container">
+
+            <!-- دکمه‌های دسته‌بندی -->
+            <div class="category-buttons-section" id="category-buttons-section">
+                <div class="category-buttons-title">
+                    <span>📦 انتخاب دسته‌بندی</span>
+                    <span class="line"></span>
+                    <span style="font-size:0.7rem; opacity:0.5;">برای مشاهده مشخصات کلیک کنید</span>
+                </div>
+                <div class="category-buttons-grid" id="category-buttons-grid">
+                    <!-- توسط جاوااسکریپت پر می‌شود -->
+                </div>
+            </div>
+
+            <!-- عنوان جدول -->
+            <div class="section-header">
+                <h1 class="section-title">📋 جدول مشخصات فنی اتصالات</h1>
+                <span class="section-subtitle" id="selected-category-label">زانو - استاندارد</span>
+            </div>
+
+            <!-- جدول اصلی -->
+            <div class="table-wrapper" id="table-wrapper">
+                <div class="active-section-wrapper" id="active-section">
+                    <div class="active-section-header" id="active-header">
+                        <div class="category-title">
+                            <span>دسته انتخاب شده:</span>
+                            <span class="badge" id="active-category-badge">زانو</span>
+                        </div>
+                        <div class="type-chips" id="type-chips-container">
+                            <!-- توسط جاوااسکریپت پر می‌شود -->
+                        </div>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table class="active-data-table" id="active-data-table">
+                            <thead>
+                                <tr>
+                                    <th>سایز (اینچ)</th>
+                                    <th>سایز (میلیمتر)</th>
+                                    <th>نوع درز</th>
+                                    <th>رده</th>
+                                    <th>پوشش</th>
+                                    <th>قیمت (تومان)</th>
+                                    <th>توضیحات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="active-table-body">
+                                <!-- توسط جاوااسکریپت پر می‌شود -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================================
+    فوتر
+    ============================================================ -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>درباره ما</h4>
+                <p>مدرن اتصال، تامین‌کننده تخصصی اتصالات لوله فولادی با بیش از ۱۵ سال تجربه در صنعت نفت، گاز و پتروشیمی.</p>
+            </div>
+            <div class="footer-column">
+                <h4>لینک‌های سریع</h4>
+                <ul>
+                    <li><a href="javascript:void(0)">محصولات</a></li>
+                    <li><a href="javascript:void(0)">درباره ما</a></li>
+                    <li><a href="javascript:void(0)">تماس با ما</a></li>
+                    <li><a href="javascript:void(0)">بلاگ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>تماس با ما</h4>
+                <div class="contact-item">
+                    <span class="icon">📞</span>
+                    <span>۰۲۱-۱۲۳۴۵۶۷۸</span>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">✉️</span>
+                    <span>info@modernetalat.com</span>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📍</span>
+                    <span>تهران، خیابان آزادی، پلاک ۱۲۳</span>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>شبکه‌های اجتماعی</h4>
+                <div class="social-links">
+                    <a href="javascript:void(0)" aria-label="تلگرام"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="javascript:void(0)" aria-label="اینستاگرام"><i class="fab fa-instagram"></i></a>
+                    <a href="javascript:void(0)" aria-label="لینکدین"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="javascript:void(0)" aria-label="واتساپ"><i class="fab fa-whatsapp"></i></a>
+                    <a href="javascript:void(0)" aria-label="آپارات"><i class="fas fa-play-circle"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© ۱۴۰۵ - استفاده از داده‌های این سایت آزاد می‌باشد</p>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    جاوااسکریپت
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // بخش ۱: داده‌های محصولات
+        // ============================================================
+        const productData = {
+            "زانو": {
+                types: {
+                    "استاندارد": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "85000", description: "استاندارد" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "120000", description: "استاندارد" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "160000", description: "استاندارد" },
+                        { sizeInch: "1¼", sizeMm: "42.2", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "220000", description: "استاندارد" },
+                        { sizeInch: "1½", sizeMm: "48.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "280000", description: "استاندارد" },
+                        { sizeInch: "2", sizeMm: "60.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "380000", description: "استاندارد" },
+                        { sizeInch: "2½", sizeMm: "73.0", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "520000", description: "استاندارد" },
+                        { sizeInch: "3", sizeMm: "88.9", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "720000", description: "استاندارد" },
+                        { sizeInch: "3½", sizeMm: "101.6", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "920000", description: "استاندارد" },
+                        { sizeInch: "4", sizeMm: "114.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "1150000", description: "استاندارد" },
+                        { sizeInch: "5", sizeMm: "141.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "1650000", description: "استاندارد" },
+                        { sizeInch: "6", sizeMm: "168.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "2200000", description: "استاندارد" },
+                        { sizeInch: "8", sizeMm: "219.1", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "3800000", description: "استاندارد" },
+                        { sizeInch: "10", sizeMm: "273.0", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "5500000", description: "استاندارد" },
+                        { sizeInch: "12", sizeMm: "323.8", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "7800000", description: "استاندارد" },
+                        { sizeInch: "14", sizeMm: "355.6", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "9500000", description: "استاندارد" },
+                        { sizeInch: "16", sizeMm: "406.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "12500000", description: "استاندارد" },
+                        { sizeInch: "18", sizeMm: "457.2", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "15800000", description: "استاندارد" },
+                        { sizeInch: "20", sizeMm: "508.0", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "19500000", description: "استاندارد" },
+                        { sizeInch: "22", sizeMm: "558.8", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "23800000", description: "استاندارد" },
+                        { sizeInch: "24", sizeMm: "609.6", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "28500000", description: "استاندارد" }
+                    ],
+                    "سنگین": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "105000", description: "سنگین" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "145000", description: "سنگین" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "195000", description: "سنگین" },
+                        { sizeInch: "1¼", sizeMm: "42.2", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "265000", description: "سنگین" },
+                        { sizeInch: "1½", sizeMm: "48.3", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "340000", description: "سنگین" },
+                        { sizeInch: "2", sizeMm: "60.3", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "460000", description: "سنگین" },
+                        { sizeInch: "2½", sizeMm: "73.0", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "620000", description: "سنگین" },
+                        { sizeInch: "3", sizeMm: "88.9", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "860000", description: "سنگین" },
+                        { sizeInch: "3½", sizeMm: "101.6", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "1100000", description: "سنگین" },
+                        { sizeInch: "4", sizeMm: "114.3", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "1380000", description: "سنگین" },
+                        { sizeInch: "5", sizeMm: "141.3", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "1980000", description: "سنگین" },
+                        { sizeInch: "6", sizeMm: "168.3", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "2640000", description: "سنگین" },
+                        { sizeInch: "8", sizeMm: "219.1", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "4560000", description: "سنگین" },
+                        { sizeInch: "10", sizeMm: "273.0", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "6600000", description: "سنگین" },
+                        { sizeInch: "12", sizeMm: "323.8", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "9360000", description: "سنگین" },
+                        { sizeInch: "14", sizeMm: "355.6", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "11400000", description: "سنگین" },
+                        { sizeInch: "16", sizeMm: "406.4", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "15000000", description: "سنگین" },
+                        { sizeInch: "18", sizeMm: "457.2", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "18960000", description: "سنگین" },
+                        { sizeInch: "20", sizeMm: "508.0", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "23400000", description: "سنگین" },
+                        { sizeInch: "22", sizeMm: "558.8", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "28560000", description: "سنگین" },
+                        { sizeInch: "24", sizeMm: "609.6", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "34200000", description: "سنگین" }
+                    ],
+                    "فشار بالا": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "135000", description: "فشار بالا" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "185000", description: "فشار بالا" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "250000", description: "فشار بالا" },
+                        { sizeInch: "1¼", sizeMm: "42.2", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "340000", description: "فشار بالا" },
+                        { sizeInch: "1½", sizeMm: "48.3", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "430000", description: "فشار بالا" },
+                        { sizeInch: "2", sizeMm: "60.3", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "580000", description: "فشار بالا" },
+                        { sizeInch: "2½", sizeMm: "73.0", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "780000", description: "فشار بالا" },
+                        { sizeInch: "3", sizeMm: "88.9", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "1080000", description: "فشار بالا" },
+                        { sizeInch: "3½", sizeMm: "101.6", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "1380000", description: "فشار بالا" },
+                        { sizeInch: "4", sizeMm: "114.3", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "1720000", description: "فشار بالا" },
+                        { sizeInch: "5", sizeMm: "141.3", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "2480000", description: "فشار بالا" },
+                        { sizeInch: "6", sizeMm: "168.3", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "3300000", description: "فشار بالا" },
+                        { sizeInch: "8", sizeMm: "219.1", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "5700000", description: "فشار بالا" },
+                        { sizeInch: "10", sizeMm: "273.0", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "8250000", description: "فشار بالا" },
+                        { sizeInch: "12", sizeMm: "323.8", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "11700000", description: "فشار بالا" },
+                        { sizeInch: "14", sizeMm: "355.6", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "14250000", description: "فشار بالا" },
+                        { sizeInch: "16", sizeMm: "406.4", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "18750000", description: "فشار بالا" },
+                        { sizeInch: "18", sizeMm: "457.2", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "23700000", description: "فشار بالا" },
+                        { sizeInch: "20", sizeMm: "508.0", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "29250000", description: "فشار بالا" },
+                        { sizeInch: "22", sizeMm: "558.8", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "35700000", description: "فشار بالا" },
+                        { sizeInch: "24", sizeMm: "609.6", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "42750000", description: "فشار بالا" }
+                    ]
+                },
+                defaultType: "استاندارد",
+                icon: "fa-turn-up"
+            },
+            "سه‌راهی": {
+                types: {
+                    "هم‌سطح": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "165000", description: "هم‌سطح" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "235000", description: "هم‌سطح" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "310000", description: "هم‌سطح" },
+                        { sizeInch: "1¼", sizeMm: "42.2", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "400000", description: "هم‌سطح" },
+                        { sizeInch: "1½", sizeMm: "48.3", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "520000", description: "هم‌سطح" }
+                    ],
+                    "کاهشی": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "195000", description: "کاهشی" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "275000", description: "کاهشی" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "360000", description: "کاهشی" },
+                        { sizeInch: "1¼", sizeMm: "42.2", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "460000", description: "کاهشی" },
+                        { sizeInch: "1½", sizeMm: "48.3", seamType: "بدون درز", schedule: "160", coating: "گالوانیزه", price: "590000", description: "کاهشی" }
+                    ],
+                    "افزایشی": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "215000", description: "افزایشی" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "305000", description: "افزایشی" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "395000", description: "افزایشی" }
+                    ]
+                },
+                defaultType: "هم‌سطح",
+                icon: "fa-code-fork"
+            },
+            "فلنج": {
+                types: {
+                    "کلاس 150": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "150", coating: "گالوانیزه", price: "220000", description: "کلاس 150" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "150", coating: "سیاه", price: "320000", description: "کلاس 150" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "150", coating: "گالوانیزه", price: "420000", description: "کلاس 150" },
+                        { sizeInch: "1¼", sizeMm: "42.2", seamType: "بدون درز", schedule: "150", coating: "سیاه", price: "540000", description: "کلاس 150" },
+                        { sizeInch: "1½", sizeMm: "48.3", seamType: "بدون درز", schedule: "150", coating: "گالوانیزه", price: "680000", description: "کلاس 150" }
+                    ],
+                    "کلاس 300": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "300", coating: "گالوانیزه", price: "340000", description: "کلاس 300" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "300", coating: "سیاه", price: "460000", description: "کلاس 300" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "300", coating: "گالوانیزه", price: "590000", description: "کلاس 300" },
+                        { sizeInch: "1¼", sizeMm: "42.2", seamType: "بدون درز", schedule: "300", coating: "سیاه", price: "750000", description: "کلاس 300" }
+                    ],
+                    "کلاس 600": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "600", coating: "گالوانیزه", price: "620000", description: "کلاس 600" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "600", coating: "سیاه", price: "820000", description: "کلاس 600" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "600", coating: "گالوانیزه", price: "1050000", description: "کلاس 600" }
+                    ]
+                },
+                defaultType: "کلاس 150",
+                icon: "fa-circle-dot"
+            },
+            "بوشن": {
+                types: {
+                    "معمولی": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "95000", description: "معمولی" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "145000", description: "معمولی" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "195000", description: "معمولی" },
+                        { sizeInch: "1¼", sizeMm: "42.2", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "265000", description: "معمولی" }
+                    ],
+                    "سنگین": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "125000", description: "سنگین" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "160", coating: "سیاه", price: "185000", description: "سنگین" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "245000", description: "سنگین" },
+                        { sizeInch: "1¼", sizeMm: "42.2", seamType: "بدون درز", schedule: "160", coating: "سیاه", price: "325000", description: "سنگین" }
+                    ]
+                },
+                defaultType: "معمولی",
+                icon: "fa-circle-notch"
+            },
+            "کوپلینگ": {
+                types: {
+                    "معمولی": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "85000", description: "معمولی" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "135000", description: "معمولی" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "185000", description: "معمولی" }
+                    ],
+                    "سنگین": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "115000", description: "سنگین" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "160", coating: "سیاه", price: "175000", description: "سنگین" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "235000", description: "سنگین" }
+                    ]
+                },
+                defaultType: "معمولی",
+                icon: "fa-link"
+            },
+            "مهره‌ماسوره": {
+                types: {
+                    "معمولی": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "75000", description: "معمولی" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "125000", description: "معمولی" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "170000", description: "معمولی" }
+                    ],
+                    "سنگین": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "105000", description: "سنگین" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "160", coating: "سیاه", price: "165000", description: "سنگین" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "225000", description: "سنگین" }
+                    ]
+                },
+                defaultType: "معمولی",
+                icon: "fa-threads"
+            },
+            "تبدیل": {
+                types: {
+                    "معمولی": [
+                        { sizeInch: "½×¾", sizeMm: "21.3×26.7", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "140000", description: "معمولی" },
+                        { sizeInch: "¾×1", sizeMm: "26.7×33.4", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "210000", description: "معمولی" },
+                        { sizeInch: "1×1¼", sizeMm: "33.4×42.2", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "280000", description: "معمولی" }
+                    ],
+                    "سنگین": [
+                        { sizeInch: "½×¾", sizeMm: "21.3×26.7", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "180000", description: "سنگین" },
+                        { sizeInch: "¾×1", sizeMm: "26.7×33.4", seamType: "بدون درز", schedule: "160", coating: "سیاه", price: "270000", description: "سنگین" },
+                        { sizeInch: "1×1¼", sizeMm: "33.4×42.2", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "350000", description: "سنگین" }
+                    ]
+                },
+                defaultType: "معمولی",
+                icon: "fa-arrow-right-arrow-left"
+            },
+            "درپوش": {
+                types: {
+                    "معمولی": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "110000", description: "معمولی" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "165000", description: "معمولی" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "225000", description: "معمولی" }
+                    ],
+                    "سنگین": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "150000", description: "سنگین" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "160", coating: "سیاه", price: "215000", description: "سنگین" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "285000", description: "سنگین" }
+                    ]
+                },
+                defaultType: "معمولی",
+                icon: "fa-circle"
+            },
+            "اتصالات‌جوشی": {
+                types: {
+                    "درزدار": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "درزدار", schedule: "40", coating: "سیاه", price: "105000", description: "درزدار" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "درزدار", schedule: "80", coating: "گالوانیزه", price: "155000", description: "درزدار" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "درزدار", schedule: "40", coating: "سیاه", price: "215000", description: "درزدار" }
+                    ],
+                    "بدون درز": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "145000", description: "بدون درز" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "205000", description: "بدون درز" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "275000", description: "بدون درز" }
+                    ]
+                },
+                defaultType: "درزدار",
+                icon: "fa-weld"
+            },
+            "اتصالات‌رزوه‌ای": {
+                types: {
+                    "رزوه‌دار": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "115000", description: "رزوه‌دار" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "175000", description: "رزوه‌دار" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "240000", description: "رزوه‌دار" }
+                    ],
+                    "رزوه‌دار سنگین": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "155000", description: "رزوه‌دار سنگین" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "160", coating: "سیاه", price: "225000", description: "رزوه‌دار سنگین" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "305000", description: "رزوه‌دار سنگین" }
+                    ]
+                },
+                defaultType: "رزوه‌دار",
+                icon: "fa-screwdriver"
+            },
+            "مغزی": {
+                types: {
+                    "معمولی": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "90000", description: "معمولی" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "140000", description: "معمولی" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "190000", description: "معمولی" }
+                    ],
+                    "سنگین": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "130000", description: "سنگین" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "160", coating: "سیاه", price: "190000", description: "سنگین" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "250000", description: "سنگین" }
+                    ]
+                },
+                defaultType: "معمولی",
+                icon: "fa-plug"
+            },
+            "دنده‌پیچ": {
+                types: {
+                    "معمولی": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "80000", description: "معمولی" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "130000", description: "معمولی" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "180000", description: "معمولی" }
+                    ],
+                    "سنگین": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "120000", description: "سنگین" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "160", coating: "سیاه", price: "180000", description: "سنگین" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "240000", description: "سنگین" }
+                    ]
+                },
+                defaultType: "معمولی",
+                icon: "fa-bolt"
+            },
+            "واشر": {
+                types: {
+                    "معمولی": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "45000", description: "معمولی" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "65000", description: "معمولی" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "85000", description: "معمولی" }
+                    ],
+                    "سنگین": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "65000", description: "سنگین" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "160", coating: "سیاه", price: "95000", description: "سنگین" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "125000", description: "سنگین" }
+                    ]
+                },
+                defaultType: "معمولی",
+                icon: "fa-ring"
+            },
+            "خاردار": {
+                types: {
+                    "معمولی": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "120000", description: "معمولی" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "180000", description: "معمولی" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "250000", description: "معمولی" }
+                    ],
+                    "سنگین": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "160000", description: "سنگین" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "160", coating: "سیاه", price: "230000", description: "سنگین" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "310000", description: "سنگین" }
+                    ]
+                },
+                defaultType: "معمولی",
+                icon: "fa-hook"
+            },
+            "چهارراهی": {
+                types: {
+                    "معمولی": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "195000", description: "معمولی" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "80", coating: "سیاه", price: "285000", description: "معمولی" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "40", coating: "گالوانیزه", price: "385000", description: "معمولی" }
+                    ],
+                    "سنگین": [
+                        { sizeInch: "½", sizeMm: "21.3", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "255000", description: "سنگین" },
+                        { sizeInch: "¾", sizeMm: "26.7", seamType: "بدون درز", schedule: "160", coating: "سیاه", price: "365000", description: "سنگین" },
+                        { sizeInch: "1", sizeMm: "33.4", seamType: "بدون درز", schedule: "80", coating: "گالوانیزه", price: "485000", description: "سنگین" }
+                    ]
+                },
+                defaultType: "معمولی",
+                icon: "fa-crosshairs"
+            }
+        };
+
+        // ============================================================
+        // بخش ۲: متغیرهای سراسری
+        // ============================================================
+        let selectedCategory = 'زانو';
+        let selectedType = null;
+        let currentTheme = 'dark';
+        let currentPalette = 'default';
+        let allCategories = Object.keys(productData);
+
+        // ============================================================
+        // بخش ۳: پالت‌ها
+        // ============================================================
+        const palettes = {
+            dark: {
+                default: { name: 'پیش‌فرض', colors: ['#0d1117', '#161b22', '#d35400', '#e6edf3'] },
+                bw: { name: 'سیاه و سفید', colors: ['#000000', '#1a1a1a', '#ffffff', '#f0f0f0'] },
+                ocean: { name: 'اقیانوس عمیق', colors: ['#0a0e1a', '#0d1b2a', '#4a9eff', '#d4e4f7'] },
+                charcoal: { name: 'زغالی', colors: ['#1a1a1a', '#2d2d2d', '#ff6b35', '#f0ece6'] },
+                purple: { name: 'بنفش شب', colors: ['#0f0f1a', '#1a0f2e', '#b388ff', '#e8dff5'] },
+                slate: { name: 'تخته‌سنگی', colors: ['#1a1a2e', '#2a2a3e', '#64b5f6', '#e8e8f0'] },
+                obsidian: { name: 'ابسیدین', colors: ['#0d0d0d', '#1a1a1a', '#ff6f00', '#e8e8e8'] },
+                night: { name: 'آسمان شب', colors: ['#0b1021', '#141c33', '#60a5fa', '#dce6f5'] },
+                graphite: { name: 'گرافیت', colors: ['#1c1c1c', '#2c2c2c', '#e0e0e0', '#e8e8e8'] },
+                void: { name: 'خلأ', colors: ['#0a0a0a', '#151515', '#888888', '#d0d0d0'] }
+            },
+            light: {
+                default: { name: 'پیش‌فرض', colors: ['#f0f2f5', '#ffffff', '#d35400', '#1f2937'] },
+                bw: { name: 'سفید و مشکی', colors: ['#ffffff', '#f5f5f5', '#000000', '#1a1a1a'] },
+                cream: { name: 'کرم گرم', colors: ['#fef9f0', '#ffffff', '#e67e22', '#3d2a1a'] },
+                coolgray: { name: 'طوسی سرد', colors: ['#f0f4f8', '#ffffff', '#4a90d9', '#1a2a3a'] },
+                softblue: { name: 'آبی ملایم', colors: ['#e8edf5', '#ffffff', '#2b6cb0', '#1a2a4a'] },
+                minimal: { name: 'مینیمال', colors: ['#fafafa', '#ffffff', '#555555', '#2a2a2a'] },
+                sand: { name: 'شن گرم', colors: ['#f5f0e8', '#ffffff', '#c67b30', '#2d2018'] },
+                cloud: { name: 'ابری', colors: ['#f2f5f9', '#ffffff', '#4a7c9e', '#1a2a3a'] },
+                paper: { name: 'کاغذی', colors: ['#f8f6f2', '#ffffff', '#8b6914', '#2a2218'] },
+                frost: { name: 'یخ‌زده', colors: ['#f0f5f5', '#ffffff', '#2e7d6e', '#1a2a2a'] }
+            }
+        };
+
+        // ============================================================
+        // بخش ۴: توابع مدیریت پالت
+        // ============================================================
+        function applyPalette(theme, palette) {
+            const body = document.body;
+            // حذف کلاس‌های پالت قبلی
+            body.className = body.className
+                .split(' ')
+                .filter(cls => !cls.startsWith('palette-') && !cls.startsWith('theme-'))
+                .join(' ');
+
+            // اعمال تم و پالت
+            body.classList.add(`theme-${theme}`);
+            body.classList.add(`palette-${palette}`);
+
+            // به‌روزرسانی دات دکمه رنگ‌بندی
+            const dot = document.getElementById('palette-dot');
+            const accentColor = getComputedStyle(body).getPropertyValue('--accent-color').trim() || '#d35400';
+            dot.style.background = accentColor;
+
+            // ذخیره در localStorage
+            localStorage.setItem('theme', theme);
+            localStorage.setItem('palette', palette);
+
+            currentTheme = theme;
+            currentPalette = palette;
+
+            // رندر مجدد جدول برای به‌روزرسانی رنگ‌ها
+            renderTable();
+        }
+
+        function getPaletteList(theme) {
+            const paletteData = palettes[theme];
+            return Object.keys(paletteData).map(key => ({
+                id: key,
+                name: paletteData[key].name,
+                colors: paletteData[key].colors
+            }));
+        }
+
+        function renderPaletteModal() {
+            const darkGrid = document.getElementById('dark-palette-grid');
+            const lightGrid = document.getElementById('light-palette-grid');
+
+            // پالت‌های تاریک
+            darkGrid.innerHTML = '';
+            getPaletteList('dark').forEach(p => {
+                const isActive = (currentTheme === 'dark' && currentPalette === p.id);
+                const item = document.createElement('div');
+                item.className = `palette-item ${isActive ? 'active' : ''}`;
+                item.innerHTML = `
+                    <div class="palette-colors">
+                        ${p.colors.map(c => `<span style="background:${c};"></span>`).join('')}
+                    </div>
+                    <div class="palette-name">${p.name}</div>
+                    <div class="palette-check">✓</div>
+                `;
+                item.onclick = () => {
+                    applyPalette('dark', p.id);
+                    renderPaletteModal();
+                    updateThemeIcon();
+                };
+                darkGrid.appendChild(item);
+            });
+
+            // پالت‌های روشن
+            lightGrid.innerHTML = '';
+            getPaletteList('light').forEach(p => {
+                const isActive = (currentTheme === 'light' && currentPalette === p.id);
+                const item = document.createElement('div');
+                item.className = `palette-item ${isActive ? 'active' : ''}`;
+                item.innerHTML = `
+                    <div class="palette-colors">
+                        ${p.colors.map(c => `<span style="background:${c};"></span>`).join('')}
+                    </div>
+                    <div class="palette-name">${p.name}</div>
+                    <div class="palette-check">✓</div>
+                `;
+                item.onclick = () => {
+                    applyPalette('light', p.id);
+                    renderPaletteModal();
+                    updateThemeIcon();
+                };
+                lightGrid.appendChild(item);
+            });
+        }
+
+        // ============================================================
+        // بخش ۵: توابع مودال
+        // ============================================================
+        function openPaletteModal() {
+            document.getElementById('palette-modal-overlay').classList.add('open');
+            renderPaletteModal();
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePaletteModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('palette-modal-overlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // بستن با کلید ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePaletteModal();
+            }
+        });
+
+        // ============================================================
+        // بخش ۶: توابع تغییر تم (دکمه اصلی)
+        // ============================================================
+        function toggleTheme() {
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            // پالت پیش‌فرض برای تم جدید
+            const defaultPalette = newTheme === 'dark' ? 'default' : 'default';
+            applyPalette(newTheme, defaultPalette);
+            updateThemeIcon();
+            // بستن مودال اگر باز باشد
+            closePaletteModal();
+        }
+
+        function updateThemeIcon() {
+            const icon = document.getElementById('theme-icon');
+            icon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // ============================================================
+        // بخش ۷: توابع رندر جدول
+        // ============================================================
+        function formatPrice(price) {
+            if (!price || price === '---') return '---';
+            return new Intl.NumberFormat('fa-IR').format(price);
+        }
+
+        function getCategoryColor(category) {
+            const catKey = category.replace(/\s/g, '');
+            return `var(--cat-${catKey})`;
+        }
+
+        function getCategoryIcon(category) {
+            return productData[category]?.icon || 'fa-cube';
+        }
+
+        function renderCategoryButtons() {
+            const grid = document.getElementById('category-buttons-grid');
+            grid.innerHTML = '';
+
+            allCategories.forEach((cat) => {
+                const color = getCategoryColor(cat);
+                const icon = getCategoryIcon(cat);
+                const isActive = (cat === selectedCategory);
+                const btn = document.createElement('button');
+                btn.className = `category-btn ${isActive ? 'active' : ''}`;
+                btn.setAttribute('data-category', cat);
+                btn.innerHTML = `
+                    <i class="fas ${icon}" style="color: ${isActive ? 'white' : color};"></i>
+                    ${cat}
+                `;
+                btn.onclick = () => selectCategory(cat);
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderTable() {
+            const categoryData = productData[selectedCategory];
+            if (!categoryData) {
+                document.getElementById('active-table-body').innerHTML =
+                    `<tr><td colspan="7" class="empty-data">دسته‌ای انتخاب نشده است</td></tr>`;
+                document.getElementById('type-chips-container').innerHTML = '';
+                document.getElementById('selected-category-label').textContent = '—';
+                return;
+            }
+
+            const types = Object.keys(categoryData.types);
+            if (types.length === 0) {
+                document.getElementById('active-table-body').innerHTML =
+                    `<tr><td colspan="7" class="empty-data">هیچ نوعی برای این دسته وجود ندارد</td></tr>`;
+                return;
+            }
+
+            if (!selectedType || !categoryData.types[selectedType]) {
+                selectedType = categoryData.defaultType || types[0];
+            }
+
+            const data = categoryData.types[selectedType];
+            if (!data || data.length === 0) {
+                document.getElementById('active-table-body').innerHTML =
+                    `<tr><td colspan="7" class="empty-data">هیچ داده‌ای برای این نوع موجود نیست</td></tr>`;
+                return;
+            }
+
+            renderCategoryButtons();
+
+            const badge = document.getElementById('active-category-badge');
+            const color = getCategoryColor(selectedCategory);
+            badge.style.background = color;
+            badge.textContent = selectedCategory;
+
+            document.getElementById('selected-category-label').textContent =
+                `${selectedCategory} - ${selectedType}`;
+
+            const typeChipsContainer = document.getElementById('type-chips-container');
+            typeChipsContainer.innerHTML = types.map(type => {
+                const isActive = (type === selectedType);
+                return `
+                    <span class="type-chip ${isActive ? 'active' : ''}" 
+                          onclick="selectType('${type}')">
+                        ${isActive ? '<span class="check">✓</span>' : ''}
+                        ${type}
+                    </span>
+                `;
+            }).join('');
+
+            const activeBody = document.getElementById('active-table-body');
+            activeBody.innerHTML = data.map(item => {
+                const priceDisplay = (item.price && item.price !== '---') ? formatPrice(item.price) : '---';
+                return `
+                    <tr>
+                        <td class="data-cell"><strong>${item.sizeInch}</strong></td>
+                        <td class="data-cell">${item.sizeMm}</td>
+                        <td class="data-cell">${item.seamType || '---'}</td>
+                        <td class="data-cell">${item.schedule || '---'}</td>
+                        <td class="data-cell">${item.coating || '---'}</td>
+                        <td class="${priceDisplay === '---' ? 'empty-cell' : 'price-cell'}">${priceDisplay}</td>
+                        <td class="data-cell">${item.description || '---'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // بخش ۸: توابع انتخاب
+        // ============================================================
+        function selectCategory(category) {
+            if (category === selectedCategory) return;
+            selectedCategory = category;
+            const categoryData = productData[category];
+            selectedType = categoryData.defaultType || Object.keys(categoryData.types)[0];
+            renderTable();
+        }
+
+        function selectType(type) {
+            if (type === selectedType) return;
+            selectedType = type;
+            renderTable();
+        }
+
+        // ============================================================
+        // بخش ۹: توابع تغییر زبان (غیرفعال)
+        // ============================================================
+        function toggleLanguage() {}
+
+        // ============================================================
+        // بخش ۱۰: توابع منوها
+        // ============================================================
+        function toggleDropdown(menuId) {
+            const dropdown = document.getElementById(menuId);
+            if (!dropdown) return;
+
+            const isOpen = dropdown.classList.contains('show');
+            document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+            if (!isOpen) dropdown.classList.add('show');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-item')) {
+                document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+            }
+        });
+
+        // ============================================================
+        // بخش ۱۱: منوی همبرگر
+        // ============================================================
+        function toggleMobileMenu() {
+            const nav = document.getElementById('main-nav');
+            const hamburger = document.getElementById('hamburger');
+            if (!nav || !hamburger) return;
+            nav.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(e) {
+            const nav = document.getElementById('main-nav');
+            const hamburger = document.getElementById('hamburger');
+            if (!nav || !hamburger) return;
+            if (!e.target.closest('.header') && nav.classList.contains('active')) {
+                nav.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+
+        // ============================================================
+        // بخش ۱۲: مقداردهی اولیه
+        // ============================================================
+        function init() {
+            // بازیابی تنظیمات از localStorage
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            const savedPalette = localStorage.getItem('palette') || 'default';
+
+            // اعمال پالت
+            applyPalette(savedTheme, savedPalette);
+            updateThemeIcon();
+
+            // تنظیم نوع پیش‌فرض
+            const categoryData = productData[selectedCategory];
+            if (categoryData) {
+                selectedType = categoryData.defaultType || Object.keys(categoryData.types)[0];
+            }
+
+            renderTable();
+
+            // اگر مودال باز بود بسته شود
+            document.addEventListener('click', function(e) {
+                const overlay = document.getElementById('palette-modal-overlay');
+                if (e.target === overlay) {
+                    closePaletteModal();
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
